@@ -1,97 +1,43 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_app_sleepyaf/block.dart';
+import 'package:mobile_app_sleepyaf/screen/home.dart';
 
 void main() {
  runApp(const Sleepy());
 }
 
-class Sleepy extends StatelessWidget {
+class Sleepy extends StatefulWidget {
   const Sleepy({super.key});
 
-  void doSomething() {
-    print("Menu button pressed");
-  }
+  @override
+  State<Sleepy> createState() => _SleepyState();
+
+}
+class _SleepyState extends State<Sleepy> {
+  ThemeMode _themeMode = ThemeMode.light;
+
+    void _toggleTheme() {
+      setState(() {
+        if (_themeMode == ThemeMode.light) {
+          _themeMode = ThemeMode.dark;
+        } else {
+          _themeMode = ThemeMode.light;
+        }
+        // Toggle the theme mode between light and dark
+      });
+    }
+  
+
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(
-          leading: IconButton(
-            icon: const Icon(Icons.menu),
-            onPressed: doSomething ,
-          ),
-          backgroundColor: Colors.red,
-          title: const Text('Profile'),
-          centerTitle: false,
-        ),
-        body:  Center(
-          child: Column(
-            children: [
-            const SizedBox(height: 20,),
-            ClipOval(
-              child: Image.asset(
-                'assets/image/Amba Tu Kang copy.jpeg',
-                width: 200,
-                height: 200,
-                fit: BoxFit.cover
-              ),
-            ),
-            const SizedBox(height: 10,),
-            const Text("Amba Tu Kang", 
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16.0,
-                vertical: 6
-              ),
-                decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 231, 48, 115),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.school, color: Color.fromARGB(255, 236, 249, 247), size: 16,),
-                  SizedBox(width: 4,),
-                  Text("Student", style: TextStyle(color: Colors.white, fontSize: 16)
-                  ),
-                ]
-              )
-            ),
-            const SizedBox(height: 40),
-              const Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Block(
-                      "Fish",
-                      "assets/image/Ikan.jpeg",
-                      colour: Color.fromARGB(255, 76, 175, 160),
-                    ),
-                    Block(
-                      "Fish",
-                      "assets/image/Ikan.jpeg",
-                      colour: Colors.green,     
-                    ),
-                    Block(
-                      "Fish",
-                      "assets/image/Ikan.jpeg",
-                      colour: Colors.blue,
-                    ),
-                    Block(
-                      "Fish",
-                      "assets/image/Ikan.jpeg",
-                      colour: Colors.purpleAccent,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData.light(),
+      darkTheme: ThemeData.dark(),
+      themeMode: _themeMode,
+      home: HomePage(
+        isDarkMode: _themeMode == ThemeMode.dark,
+        onToggleTheme: _toggleTheme,
       ),
     );
   }
